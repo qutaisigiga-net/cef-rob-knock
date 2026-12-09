@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ka"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PARADISE Rob</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@300;400;600;800&family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#ff2d75;--red:#e6123d;--rose:#ff6fa3;--line:rgba(255,255,255,.12);--glass:rgba(255,255,255,.05)}
+*{box-sizing:border-box;margin:0;padding:0;user-select:none}
+html,body{width:100%;height:100%;overflow:hidden;background:transparent;color:#fff;font-family:'Noto Sans Georgian',system-ui,sans-serif}
+.grad{background:linear-gradient(90deg,var(--pink),var(--red));-webkit-background-clip:text;background-clip:text;color:transparent}
+body.preview{background:radial-gradient(60% 50% at 20% 10%,rgba(255,45,117,.28),transparent 60%),#07040a}
+
+/* ---- დაცემული მოთამაშე ---- */
+#vig{position:fixed;inset:0;pointer-events:none;display:none;background:radial-gradient(ellipse at center,transparent 45%,rgba(230,18,61,.55) 100%);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+#down{position:fixed;left:50%;bottom:9vh;transform:translateX(-50%);display:none;align-items:center;gap:18px;padding:16px 26px 16px 18px;border-radius:22px;
+ background:linear-gradient(160deg,rgba(30,10,32,.94),rgba(10,4,14,.95));border:1px solid var(--line);box-shadow:0 30px 80px -20px rgba(255,45,117,.6);backdrop-filter:blur(14px)}
+#vig.show,#down.show{display:flex}#vig.show{display:block}
+.ring{position:relative;width:78px;height:78px}
+.ring svg{width:78px;height:78px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:6;stroke-linecap:round}
+.ring .bg{stroke:rgba(255,255,255,.12)}
+.ring .fg{stroke:url(#gr);stroke-dasharray:213.6;stroke-dashoffset:0;transition:stroke-dashoffset 1s linear;filter:drop-shadow(0 0 6px var(--pink))}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-family:'Orbitron',sans-serif;font-size:.95rem}
+.dt h2{font-size:1.1rem;font-weight:800}
+.dt p{font-size:.78rem;color:rgba(255,255,255,.6);margin-top:4px;line-height:1.45}
+.dt p b{color:var(--rose)}
+
+/* ---- გაქურდვის ფანჯარა ---- */
+.wrap{position:fixed;inset:0;display:none;place-items:center}
+.wrap.show{display:grid}
+.loot{width:min(820px,96vw);max-height:92vh;display:grid;grid-template-columns:1fr 250px;gap:14px;padding:18px;border-radius:26px;
+ background:linear-gradient(160deg,rgba(30,10,32,.94),rgba(10,4,14,.95));border:1px solid var(--line);
+ box-shadow:0 40px 120px -30px rgba(255,45,117,.55),inset 0 0 60px rgba(255,45,117,.06);backdrop-filter:blur(16px);animation:pop .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:none}}
+header{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between}
+.brand{font-family:'Orbitron',sans-serif;font-weight:800;letter-spacing:.3em;font-size:.9rem}
+.brand small{letter-spacing:.15em;color:rgba(255,255,255,.5);font-weight:600;margin-left:12px;font-size:.68rem}
+.exit{height:34px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--glass);color:#fff;cursor:pointer;font:inherit;font-weight:800;font-size:.72rem;letter-spacing:.15em}
+.exit:hover{border-color:var(--pink);box-shadow:0 0 18px rgba(255,45,117,.5)}
+.panel{border-radius:18px;padding:14px;background:var(--glass);border:1px solid var(--line);min-height:0}
+.h{font-family:'Orbitron',sans-serif;font-weight:800;letter-spacing:.25em;font-size:.66rem;color:var(--rose);margin-bottom:12px;display:flex;justify-content:space-between}
+.h span{color:rgba(255,255,255,.5);letter-spacing:.05em;font-family:'Noto Sans Georgian',sans-serif;font-weight:400}
+.vic{display:flex;align-items:center;gap:10px;margin-bottom:14px;font-weight:800}
+.vic i{width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 12px var(--red)}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;max-height:50vh;overflow-y:auto;padding:2px 8px 2px 2px}
+.grid::-webkit-scrollbar{width:6px}.grid::-webkit-scrollbar-thumb{background:linear-gradient(var(--pink),var(--red));border-radius:6px}
+.slot{position:relative;aspect-ratio:1;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--line);display:grid;place-items:center;cursor:pointer;transition:.18s}
+.slot.has:hover{border-color:var(--pink);box-shadow:0 0 16px rgba(255,45,117,.35);transform:translateY(-1px)}
+.slot.sel{border-color:var(--pink);box-shadow:0 0 0 2px rgba(255,45,117,.35),0 0 22px rgba(255,45,117,.5)}
+.slot.r1{box-shadow:inset 0 -14px 20px -14px #4da6ff}.slot.r2{box-shadow:inset 0 -14px 20px -14px #b05cff}.slot.r3{box-shadow:inset 0 -14px 20px -14px #ffc94d}
+.slot .ic{font-size:1.6rem;pointer-events:none}.slot img{width:78%;height:78%;object-fit:contain;pointer-events:none}
+.slot .n{position:absolute;right:5px;bottom:3px;font-size:.62rem;font-weight:800;text-shadow:0 0 6px #000}
+.cash{padding:14px;border-radius:14px;background:radial-gradient(circle at 20% 0%,rgba(255,45,117,.3),rgba(255,45,117,.04) 70%);border:1px solid rgba(255,45,117,.4);margin-bottom:12px}
+.cash small{font-size:.66rem;letter-spacing:.2em;color:var(--rose);font-weight:800}
+.cash div{font-family:'Orbitron',sans-serif;font-size:1.25rem;font-weight:800;margin:6px 0 10px}
+.row{display:flex;gap:8px}
+.row input{flex:1;min-width:0;height:38px;border-radius:10px;padding:0 10px;background:rgba(255,255,255,.06);border:1px solid var(--line);color:#fff;font:inherit;font-size:.85rem;outline:none;user-select:text}
+.row input:focus{border-color:var(--pink)}
+.btn{height:38px;padding:0 14px;border-radius:10px;border:none;cursor:pointer;color:#fff;font:inherit;font-weight:800;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;background:linear-gradient(90deg,var(--pink),var(--red));box-shadow:0 8px 22px -8px rgba(255,45,117,.9);transition:.2s}
+.btn.s{background:var(--glass);border:1px solid var(--line);box-shadow:none}
+.btn:hover{transform:translateY(-2px)}.btn:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.dn{text-align:center;font-weight:800;margin-top:4px}.dd{text-align:center;font-size:.74rem;color:rgba(255,255,255,.55);margin:6px 0 12px;min-height:30px}
+.qty{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:10px}
+.qty button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--glass);color:#fff;cursor:pointer}
+.qty b{min-width:60px;text-align:center;font-size:.9rem}
+.side{display:flex;flex-direction:column}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff2d75"/><stop offset="1" stop-color="#e6123d"/></linearGradient></defs></svg>
+
+<div id="vig"></div>
+<div id="down">
+  <div class="ring"><svg viewBox="0 0 78 78"><circle class="bg" cx="39" cy="39" r="34"/><circle class="fg" id="fg" cx="39" cy="39" r="34"/></svg><b id="tm">2:00</b></div>
+  <div class="dt"><h2 class="grad">თქვენ დაცემული ხართ</h2><p>დაელოდეთ სამედიცინო დახმარებას <b>/cure</b>.<br>დროის გასვლის შემდეგ მოკვდებით.</p></div>
+</div>
+
+<div class="wrap" id="wrap"><div class="loot">
+  <header><div class="brand grad">PARADISE<small>ჯიბეების შემოწმება</small></div><button class="exit" id="exit">EXIT</button></header>
+  <section class="panel">
+    <div class="vic"><i></i><span id="vn">Player_Name</span></div>
+    <div class="h">ნივთები <span id="cnt"></span></div>
+    <div class="grid" id="grid"></div>
+  </section>
+  <section class="panel side">
+    <div class="cash"><small>ნაღდი ფული</small><div id="cv">0 ₾</div>
+      <div class="row"><input id="ca" type="number" min="1" placeholder="თანხა"><button class="btn" id="cb">აღება</button></div>
+      <button class="btn s" id="call" style="width:100%;margin-top:8px">ყველას აღება</button></div>
+    <div class="h">ნივთი</div>
+    <div class="dn" id="dn">აირჩიე ნივთი</div><div class="dd" id="dd"></div>
+    <div class="qty"><button id="qm">−</button><b id="qv">1</b><button id="qp">+</button></div>
+    <button class="btn" id="take" disabled style="width:100%">ნივთის აღება</button>
+  </section>
+</div></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const G=(window.cef||window.mp||window.alt)?window:(window.parent!==window?window.parent:window);
+const inGame=!!(G.cef||G.mp||G.alt);
+function emit(n,...a){try{
+  if(G.cef&&G.cef.emit)G.cef.emit(n,...a);else if(G.mp&&G.mp.trigger)G.mp.trigger(n,...a);else if(G.alt&&G.alt.emit)G.alt.emit(n,...a);
+  else console.log('[emit]',n,...a);}catch(e){console.error(e)}}
+const H={};
+function on(n,cb){H[n]=cb;try{if(G.cef&&G.cef.on)G.cef.on(n,cb);if(G.alt&&G.alt.on)G.alt.on(n,cb)}catch(e){}}
+window.robTrigger=(n,...a)=>H[n]&&H[n](...a);
+
+/* ---------- დაცემა ---------- */
+let dTotal=120,dLeft=120,dTimer=null;
+function fmt(s){s=Math.max(0,s|0);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function dTick(){
+  $('tm').textContent=fmt(dLeft);
+  $('fg').style.strokeDashoffset=213.6*(1-dLeft/dTotal);
+  if(dLeft<=0){clearInterval(dTimer);return}
+  dLeft--;
+}
+on('down:show',(sec)=>{dTotal=+sec||120;dLeft=dTotal;$('vig').classList.add('show');$('down').classList.add('show');clearInterval(dTimer);$('fg').style.strokeDashoffset=0;dTick();dTimer=setInterval(dTick,1000)});
+on('down:hide',()=>{clearInterval(dTimer);$('vig').classList.remove('show');$('down').classList.remove('show')});
+
+/* ---------- გაქურდვა ---------- */
+let L={name:'',cash:0,items:[]},sel=-1,qty=1;
+const PER=50;
+function iconHTML(it){const ic=it.icon||'📦';return /^(https?:|\/|\.)/.test(ic)?'<img src="'+ic+'">':'<span class="ic">'+ic+'</span>'}
+function render(){
+  $('vn').textContent=L.name;$('cv').textContent=Number(L.cash).toLocaleString('en-US')+' ₾';$('cnt').textContent=L.items.length+' ნივთი';
+  const g=$('grid');g.innerHTML='';
+  const bySlot={};L.items.forEach(x=>bySlot[x.slot]=x);
+  for(let i=0;i<PER;i++){
+    const it=bySlot[i],d=document.createElement('div');
+    d.className='slot'+(it?' has':'')+(it&&it.rarity?' r'+it.rarity:'')+(i===sel?' sel':'');
+    d.innerHTML=it?iconHTML(it)+(it.count>1?'<span class="n">'+it.count+'</span>':''):'';
+    if(it){d.onclick=()=>{sel=i;qty=1;render()};d.ondblclick=()=>emit('loot:takeitem',i+'|'+(it.count||1))}
+    g.appendChild(d);
+  }
+  const it=bySlot[sel];
+  $('dn').textContent=it?it.name:'აირჩიე ნივთი';$('dd').textContent=it?(it.desc||''):'';
+  const max=it?(it.count||1):1;qty=Math.max(1,Math.min(qty,max));$('qv').textContent=qty+(max>1?' / '+max:'');
+  $('take').disabled=!it;
+}
+$('qm').onclick=()=>{qty--;render()};$('qp').onclick=()=>{qty++;render()};
+$('take').onclick=()=>{if(sel>=0)emit('loot:takeitem',sel+'|'+qty)};
+$('cb').onclick=()=>{const a=parseInt($('ca').value);if(a>0)emit('loot:takecash',String(a));$('ca').value=''};
+$('call').onclick=()=>emit('loot:takecash','-1');   /* -1 = ყველა */
+$('exit').onclick=()=>{emit('loot:close');if(!inGame)$('wrap').classList.remove('show')};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!(e.target&&e.target.tagName==='INPUT'))$('exit').click()});
+
+/* loot:open  ← JSON {name,cash,items:[{slot,name,count,icon,desc,rarity}]}   loot:set  ← იგივე (განახლება) */
+function setLoot(j){try{const d=typeof j==='string'?JSON.parse(j):j;L=Object.assign(L,d);if(sel>=0&&!L.items.some(x=>x.slot===sel))sel=-1;render()}catch(e){console.error(e)}}
+on('loot:open',j=>{sel=-1;qty=1;setLoot(j);$('wrap').classList.add('show')});
+on('loot:set',setLoot);
+on('loot:hide',()=>$('wrap').classList.remove('show'));
+
+/* დემო ბრაუზერისთვის */
+if(!inGame){
+  document.body.classList.add('preview');
+  setLoot({name:'Gio_Maisuradze',cash:8450,items:[
+    {slot:0,name:'ტელეფონი',count:1,icon:'📱',desc:'სმარტფონი.',rarity:1},
+    {slot:1,name:'ბურგერი',count:4,icon:'🍔',desc:'ამატებს სიმსუქნეს.'},
+    {slot:3,name:'სამკურნალო ნაკრები',count:2,icon:'🩹',desc:'აღადგენს ჯანმრთელობას.',rarity:2},
+    {slot:6,name:'ბრილიანტი',count:1,icon:'💎',desc:'იშვიათი ნივთი.',rarity:3}]});
+  if(location.hash==='#down'){H['down:show'](120)}else{$('wrap').classList.add('show')}
+}
+setTimeout(()=>emit('rob:ready'),400);
+</script></body></html>
